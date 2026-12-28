@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formatierung 2: Absätze</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== Linke Spalte: Übungsführung (Phaseninhalt wird per JS befüllt) ===== -->
+  <aside class="missionpanel">
+    <div class="app-title">Formatierung 2: Absätze</div>
+    <div class="brand">
+      <span class="brand-num" id="brandNum">A</span>
+      <span class="brand-name" id="familyLabel"></span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-label" id="progressLabel"></span>
+    </div>
+
+    <button type="button" class="btn btn-ghost btn-uebersicht" id="btnUebersicht">☰ Alle Übungen</button>
+
+    <div id="panelBody"><!-- Erklärung / Demo / Aufgabe – wird von engine.js gerendert --></div>
+  </aside>
+
+  <!-- ===== Rechte Spalte: Word-Oberfläche (Menüband usw. baut word-ui.js) ===== -->
+  <main class="wordwindow">
+    <div id="wordChrome"></div>
+
+    <!-- Navigationsbereich (Strg+F) -->
+    <section class="navi" id="navi" aria-label="Navigation" hidden></section>
+
+    <div class="pagewrap" id="pagewrap">
+      <div class="lineal-h" id="linealH" aria-hidden="true"></div>
+      <div class="lineal-v" id="linealV" aria-hidden="true"></div>
+      <div class="page" id="page">
+        <div class="editor" id="editor" contenteditable="false" spellcheck="false"></div>
+      </div>
+    </div>
+
+    <div class="wordhinweis" id="wordHinweis" role="status" hidden></div>
+    <div class="wordstatus" id="wordStatus"></div>
+  </main>
+</div>
+
+<div class="ctxmenue" id="ctxMenue" hidden></div>
+<div class="popup" id="popup" hidden></div>
+<div class="wdlg" id="wdlg" role="dialog" hidden></div>
+<div class="demo-zeiger" id="demoZeiger" hidden aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 2l14 12.500h-7l3.500 7-3 1.500-3.500-7.200L5 20z" fill="#fff" stroke="#000" stroke-width="1.500" stroke-linejoin="round"/></svg></div>
+<dialog class="fenster vorlagegross" id="vorlageGross" aria-label="Vorlage vergrößert"></dialog>
+
+<!-- Gesamtüberblick aller Übungen -->
+<dialog class="fenster" id="uebersicht" aria-labelledby="uebersichtTitel"></dialog>
+
+<!-- Vergrößerte Tastatur -->
+<dialog class="fenster tastaturgross" id="tastaturGross" aria-label="Tastatur vergrößert"></dialog>
+
+<script src="tastatur.js?v=1"></script>
+<script src="word-ui.js?v=1"></script>
+<script src="modell.js?v=1"></script>
+<script src="engine.js?v=1"></script>
+<script src="uebungen.js?v=1"></script>
+</body>
+</html>
